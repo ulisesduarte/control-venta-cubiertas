@@ -11,3 +11,27 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum ProductType {
+  AUTO
+  CAMIONETA
+  CAMION
+}
+
+model Product {
+  id          Int         @id @default(autoincrement())
+  sku         String      @unique
+  brand       String
+  model       String
+  width       Int
+  aspectRatio Int
+  rimSize     Int
+  type        ProductType
+  costPrice   Decimal     @db.Decimal(12, 2)
+  salePrice   Decimal     @db.Decimal(12, 2)
+  stock       Int         @default(0)
+  minStock    Int         @default(0)
+  active      Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
