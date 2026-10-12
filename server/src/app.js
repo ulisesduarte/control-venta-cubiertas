@@ -3,6 +3,7 @@ import cors from "cors";
 import prisma from "./config/prisma.js";
 
 import productRoutes from "./routes/product.routes.js"
+import { notFound, errorHandler } from "./middlewares/errorHandler.js";
 
 
 const app = express();
@@ -16,6 +17,7 @@ app.use(express.json());
 app.use("/api/products", productRoutes);
 //ruta de prueba
 
+//ruta de prueba para verificar que el servidor esta corriendo
 app.get("/health", async (req, res) => {
     try {
         await prisma.$queryRaw`SELECT 1`;
@@ -25,5 +27,9 @@ app.get("/health", async (req, res) => {
         res.status(503).json({ status: "error", db: "disconnected" });
     }
 });
+
+//midleware de manejo de errores
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
