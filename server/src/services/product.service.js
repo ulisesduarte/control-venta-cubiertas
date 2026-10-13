@@ -1,4 +1,6 @@
 import prisma from "../config/prisma.js";
+import { AppError } from "../utils/AppError.js"; 
+
 
 //listar todos los productos activos
 export const listProducts = async() => {
@@ -30,3 +32,21 @@ export const createProduct = async(data) => {
         }
     })
 }
+
+// conseguir un producto por id, si no existe lanza un error 404
+export const getProductById = async(id) => {
+    const product = await prisma.product.findUnique({ where: {id}});
+    if(!product){
+        throw new AppError("Producto no encontrado", 404);
+    }
+    return product;
+}
+
+export const updateProduct = async(id, data) => {
+    return prisma.product.update({ where: {id}, data});
+}
+
+export const deactiveProduct = async(id) => {
+    return prisma.product.update({ where: {id}, data: {active: false}});
+}
+
