@@ -3,6 +3,7 @@ import cors from "cors";
 import prisma from "./config/prisma.js";
 
 import productRoutes from "./routes/product.routes.js"
+import customerRoutes from "./routes/customer.routes.js";
 import { notFound, errorHandler } from "./middlewares/errorHandler.js";
 
 
@@ -15,6 +16,7 @@ app.use(express.json());
 
 
 app.use("/api/products", productRoutes);
+app.use("/api/customers", customerRoutes);
 //ruta de prueba
 
 //ruta de prueba para verificar que el servidor esta corriendo
