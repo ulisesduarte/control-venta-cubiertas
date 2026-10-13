@@ -71,6 +71,7 @@ model Customer {
   email      String?
   address    String?
   type       CustomerType @default(PARTICULAR)
+  active     Boolean      @default(true)
   createdAt  DateTime     @default(now())
   sales      Sale[]
 }
