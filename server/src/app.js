@@ -14,10 +14,9 @@ app.use(cors());
 //permite que el servidor reciba datos en formato JSON
 app.use(express.json());
 
-
+//rutas de productos y clientes
 app.use("/api/products", productRoutes);
 app.use("/api/customers", customerRoutes);
-//ruta de prueba
 
 //ruta de prueba para verificar que el servidor esta corriendo
 app.get("/health", async (req, res) => {
