@@ -12,11 +12,13 @@ const baseFields = {
 
 const customerType = z.enum(["PARTICULAR", "GOMERIA", "FLOTA"]);
 
+// el tipo de cliente
 export const createCustomerSchema = z.object({
     ...baseFields,
     type: customerType.default("PARTICULAR"),
 })
 
+//modificando el tipo de cliente
 export const updateCustomerSchema = z.object({
     ...baseFields,
     type: customerType,
@@ -25,4 +27,6 @@ export const updateCustomerSchema = z.object({
 .refine((data) => Object.keys(data).length > 0, {
     message: "Envía al menos un campo para modificar"
 })
+
+
 

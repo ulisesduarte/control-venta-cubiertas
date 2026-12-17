@@ -8,6 +8,8 @@ import {
 } from "../controllers/product.controller.js";
 import { validate } from "../middlewares/validate.js";
 import { createProductSchema, updateProductSchema } from "../validators/product.validators.js";
+import { postAdjustment } from "../controllers/stock.controller.js";
+import { createAdjustmentSchema } from "../validators/stock.validator.js";
 
 
 //ruta para productos
@@ -18,6 +20,7 @@ router.get("/", getProducts);
 router.get("/:id", getProduct);
 //primero valida los datos de entrada y si esta todo OK crea el producto, si no, devuelve un error 400 con los detalles de la validacion
 router.post("/", validate(createProductSchema), postProduct);
+router.post("/:id/adjustments", validate(createAdjustmentSchema), postAdjustment);
 router.patch("/:id", validate(updateProductSchema), patchProduct);
 router.delete("/:id", removeProduct);
 
