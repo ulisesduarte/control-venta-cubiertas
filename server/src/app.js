@@ -5,7 +5,7 @@ import prisma from "./config/prisma.js";
 import productRoutes from "./routes/product.routes.js"
 import customerRoutes from "./routes/customer.routes.js";
 import { notFound, errorHandler } from "./middlewares/errorHandler.js";
-
+import saleRoutes from "./routes/sale.routes.js";
 
 const app = express();
 
@@ -17,6 +17,7 @@ app.use(express.json());
 //rutas de productos y clientes
 app.use("/api/products", productRoutes);
 app.use("/api/customers", customerRoutes);
+app.use("/api/sales", saleRoutes);
 
 //ruta de prueba para verificar que el servidor esta corriendo
 app.get("/health", async (req, res) => {

@@ -8,7 +8,7 @@ import {
 } from "../controllers/product.controller.js";
 import { postAdjustment, postIngress } from "../controllers/stock.controller.js";
 import { validate } from "../middlewares/validate.js";
-import { createProductSchema, updateProductSchema } from "../validators/product.validators.js";
+import { createProductSchema, updateProductSchema } from "../validators/product.validator.js";
 import { createAdjustmentSchema, createIngressSchema } from "../validators/stock.validator.js";
 
 //ruta para productos

@@ -19,14 +19,16 @@ export const createCustomerSchema = z.object({
 })
 
 //modificando el tipo de cliente
-export const updateCustomerSchema = z.object({
+export const updateCustomerSchema = z
+    .object({
     ...baseFields,
     type: customerType,
-})
-.partial()
-.refine((data) => Object.keys(data).length > 0, {
-    message: "Envía al menos un campo para modificar"
-})
+    active: z.boolean(),
+    })
+    .partial()
+    .refine((data) => Object.keys(data).length > 0, {
+    message: "Envía al menos un campo para modificar",
+    });
 
 
 
