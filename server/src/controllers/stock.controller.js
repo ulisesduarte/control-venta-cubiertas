@@ -9,3 +9,12 @@ export const postAdjustment = async (req, res) => {
     );
     res.status(201).json(result);
 };
+
+
+export const postIngress = async (req, res) => {
+    const result = await stockService.registerIngress(
+    parseId(req.params.id),
+    req.body
+    );
+    res.status(201).json(result);
+};
